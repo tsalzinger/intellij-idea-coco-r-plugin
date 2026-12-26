@@ -53,6 +53,7 @@ dependencies {
 
         pluginVerifier()
         testFramework(TestFrameworkType.Platform)
+        testFramework(TestFrameworkType.Plugin.Java)
     }
 }
 
