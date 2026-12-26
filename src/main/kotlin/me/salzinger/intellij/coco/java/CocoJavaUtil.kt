@@ -14,6 +14,7 @@ import com.intellij.openapi.progress.util.AbstractProgressIndicatorExBase
 import com.intellij.openapi.project.DumbService
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.Computable
+import com.intellij.openapi.util.Key
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.wm.ex.ProgressIndicatorEx
 import com.intellij.psi.JavaDirectoryService
@@ -26,14 +27,12 @@ import com.intellij.psi.search.GlobalSearchScope
 import com.intellij.psi.util.PsiTreeUtil
 import me.salzinger.intellij.coco.psi.CocoFile
 import java.util.Optional
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.ConcurrentMap
+
+private val JAVA_ERRORS = Key.create<List<HighlightInfo>>("me.salzinger.intellij.coco.javaErrors")
 
 /**
  * @author Thomas Salzinger [tsalzinger@gmail.com](mailto:tsalzinger@gmail.com)
  */
-private val javaErrorCache: ConcurrentMap<PsiFile, List<HighlightInfo>> = ConcurrentHashMap()
-
 object CocoJavaUtil {
 
     fun getDeclaredPackage(file: PsiFile): String? {
@@ -63,11 +62,11 @@ object CocoJavaUtil {
     }
 
     fun getJavaErrors(file: PsiFile): List<HighlightInfo> {
-        return javaErrorCache[file].orEmpty()
+        return file.getUserData(JAVA_ERRORS).orEmpty()
     }
 
     fun analyzeJavaErrors(cocoFile: CocoFile): List<HighlightInfo> {
-        javaErrorCache.remove(cocoFile)
+        cocoFile.putUserData(JAVA_ERRORS, null)
 
         val parserClass = getParserClass(cocoFile) ?: return emptyList()
 
@@ -91,7 +90,7 @@ object CocoJavaUtil {
         ProgressManager.getInstance().run(task)
 
         return task.result.also {
-            javaErrorCache[cocoFile] = it
+            cocoFile.putUserData(JAVA_ERRORS, it)
         }
     }
 
