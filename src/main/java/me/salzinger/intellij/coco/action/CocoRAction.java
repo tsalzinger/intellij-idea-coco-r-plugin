@@ -82,9 +82,8 @@ public class CocoRAction extends AnAction {
 
                         PsiClass parserClass = CocoJavaUtil.INSTANCE.getParserClass(file);
                         if (parserClass != null) {
-                            final List<HighlightInfo> javaErrors = CocoJavaUtil.INSTANCE.analyzeJavaErrors(file);
-
                             final VirtualFile virtualFile = parserClass.getContainingFile().getVirtualFile();
+                            final List<HighlightInfo> javaErrors = CocoJavaUtil.INSTANCE.analyzeJavaErrors(file, virtualFile);
                             final Document document = FileDocumentManager.getInstance().getDocument(virtualFile);
 
                             if (document != null) {
