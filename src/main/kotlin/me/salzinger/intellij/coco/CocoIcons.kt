@@ -7,5 +7,5 @@ import com.intellij.openapi.util.IconLoader
  */
 object CocoIcons {
     @JvmStatic
-    val FILE = IconLoader.getIcon("/me/salzinger/intellij/coco/icons/coco-ico.gif")
+    val FILE = IconLoader.getIcon("/me/salzinger/intellij/coco/icons/coco-ico.gif", CocoIcons::class.java.classLoader)
 }
