@@ -94,7 +94,7 @@ intellijPlatform {
 
         changeNotes = provider {
             changelog.renderItem(
-                changelog.getLatest().withHeader(false),
+                (changelog.getOrNull(version.get()) ?: changelog.getUnreleased()).withHeader(false),
                 Changelog.OutputType.HTML,
             )
         }
