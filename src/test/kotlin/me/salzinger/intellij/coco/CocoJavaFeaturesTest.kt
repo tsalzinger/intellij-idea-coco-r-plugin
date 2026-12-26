@@ -24,7 +24,7 @@ class CocoJavaFeaturesTest : LightJavaCodeInsightFixtureTestCase() {
             PRODUCTIONS
               Demo$mode = "a" (. int val<caret>ue = 1; .) .
             END Demo$mode.
-            """.trimIndent()
+            """.trimIndent(),
         )
         return myFixture.file.language
     }

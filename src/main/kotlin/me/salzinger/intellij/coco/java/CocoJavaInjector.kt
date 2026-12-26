@@ -31,7 +31,7 @@ class CocoJavaInjector : LanguageInjector {
                 JavaLanguage.INSTANCE,
                 TextRange(0, psiLanguageInjectionHost.getTextLength()),
                 prefixBuilder.toString(),
-                ""
+                "",
             )
         } else {
             prefixBuilder.append("class Parser {\n")
@@ -44,7 +44,7 @@ class CocoJavaInjector : LanguageInjector {
                     JavaLanguage.INSTANCE,
                     TextRange(0, psiLanguageInjectionHost.getTextLength()),
                     prefixBuilder.toString(),
-                    "}"
+                    "}",
                 )
             } else if (psiLanguageInjectionHost is me.salzinger.intellij.coco.psi.CocoArbitraryStatements) {
                 val globalFieldsAndMethods =
@@ -66,7 +66,7 @@ class CocoJavaInjector : LanguageInjector {
                     JavaLanguage.INSTANCE,
                     TextRange(0, psiLanguageInjectionHost.getTextLength()),
                     prefixBuilder.toString(),
-                    "}}"
+                    "}}",
                 )
             }
         }
@@ -92,7 +92,7 @@ class CocoJavaInjector : LanguageInjector {
             prefixBuilder,
             findPragmaDecls(psiLanguageInjectionHost.containingFile)
                 .map { cocoPragmaDecl -> cocoPragmaDecl.tokenDecl },
-            102
+            102,
         )
     }
 }

@@ -26,7 +26,7 @@ fun findCompilers(file: PsiFile): List<CocoCompiler> {
 fun findParserSpecification(file: PsiFile): CocoParserSpecification? {
     return PsiTreeUtil.getChildOfType(
         file,
-        CocoCocoInjectorHost::class.java
+        CocoCocoInjectorHost::class.java,
     )?.parserSpecification
 }
 
@@ -68,14 +68,14 @@ fun findProductions(project: Project?): List<CocoProduction> {
 fun findGlobalFieldsAndMethods(file: PsiFile): CocoGlobalFieldsAndMethods? {
     return PsiTreeUtil.getChildOfType(
         file,
-        CocoCocoInjectorHost::class.java
+        CocoCocoInjectorHost::class.java,
     )?.globalFieldsAndMethods
 }
 
 fun findScannerSpecification(file: PsiFile): CocoScannerSpecification? {
     return PsiTreeUtil.getChildOfType(
         file,
-        CocoCocoInjectorHost::class.java
+        CocoCocoInjectorHost::class.java,
     )?.scannerSpecification
 }
 

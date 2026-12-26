@@ -68,7 +68,7 @@ class CocoRActionTest : JavaCodeInsightFixtureTestCase() {
             PRODUCTIONS
               Demo = $production .
             END Demo.
-            """.trimIndent()
+            """.trimIndent(),
         ).virtualFile
     }
 
@@ -115,7 +115,7 @@ class CocoRActionTest : JavaCodeInsightFixtureTestCase() {
                 override fun notify(notification: Notification) {
                     notifications.add(notification.content)
                 }
-            }
+            },
         )
         myFixture.copyFileToProject("Parser.frame")
         run(addGrammar("\"a\""))
@@ -149,7 +149,7 @@ class CocoRActionTest : JavaCodeInsightFixtureTestCase() {
             navigatable: Navigatable?,
             exportTextPrefix: String?,
             rendererTextPrefix: String?,
-            sessionId: UUID
+            sessionId: UUID,
         ) {
             messages.add(text.joinToString("\n"))
         }

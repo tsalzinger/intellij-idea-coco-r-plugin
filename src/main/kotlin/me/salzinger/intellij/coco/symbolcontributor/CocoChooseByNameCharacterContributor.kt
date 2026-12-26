@@ -20,7 +20,7 @@ class CocoChooseByNameCharacterContributor : ChooseByNameContributor {
         name: String,
         pattern: String,
         project: Project,
-        includeNonProjectItems: Boolean
+        includeNonProjectItems: Boolean,
     ): Array<NavigationItem> {
         return findCharacterDecls(project).filterByName(name).toTypedArray()
     }

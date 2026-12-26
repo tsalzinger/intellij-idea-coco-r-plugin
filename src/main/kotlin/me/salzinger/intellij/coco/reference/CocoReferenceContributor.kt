@@ -25,14 +25,14 @@ class CocoReferenceContributor : PsiReferenceContributor() {
 
     private inline fun <reified T : PsiNameIdentifierOwner> register(
         registrar: PsiReferenceRegistrar,
-        crossinline psiReferenceProvider: (T, TextRange) -> PsiReference
+        crossinline psiReferenceProvider: (T, TextRange) -> PsiReference,
     ) {
         registrar.registerReferenceProvider(
             PlatformPatterns.psiElement(T::class.java),
             object : PsiReferenceProvider() {
                 override fun getReferencesByElement(
                     element: PsiElement,
-                    context: ProcessingContext
+                    context: ProcessingContext,
                 ): Array<PsiReference> {
                     val hasIdent = element as T
                     val ident = hasIdent.nameIdentifier
@@ -45,7 +45,7 @@ class CocoReferenceContributor : PsiReferenceContributor() {
 
                     return PsiReference.EMPTY_ARRAY
                 }
-            }
+            },
         )
     }
 }

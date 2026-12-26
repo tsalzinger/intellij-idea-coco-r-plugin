@@ -28,7 +28,7 @@ object CocoJavaUtil {
     fun getDeclaredPackage(file: PsiFile): String? {
         return PsiTreeUtil.findChildOfType(
             file,
-            me.salzinger.intellij.coco.psi.CocoDirectives::class.java
+            me.salzinger.intellij.coco.psi.CocoDirectives::class.java,
         )?.directiveList?.find {
             it.directiveName.text == "\$package"
         }?.directiveValue?.text

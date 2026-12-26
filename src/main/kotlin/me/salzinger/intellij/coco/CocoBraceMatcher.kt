@@ -13,33 +13,33 @@ class CocoBraceMatcher : PairedBraceMatcher {
         BracePair(
             me.salzinger.intellij.coco.psi.CocoTypes.PAR_OPEN,
             me.salzinger.intellij.coco.psi.CocoTypes.PAR_CLOSE,
-            false
+            false,
         ),
         BracePair(
             me.salzinger.intellij.coco.psi.CocoTypes.BRACK_OPEN,
             me.salzinger.intellij.coco.psi.CocoTypes.BRACK_CLOSE,
-            false
+            false,
         ),
         BracePair(
             me.salzinger.intellij.coco.psi.CocoTypes.CURL_OPEN,
             me.salzinger.intellij.coco.psi.CocoTypes.CURL_CLOSE,
-            false
+            false,
         ),
         BracePair(
             me.salzinger.intellij.coco.psi.CocoTypes.SMALLER_THEN,
             me.salzinger.intellij.coco.psi.CocoTypes.GREATER_THEN,
-            false
+            false,
         ),
         BracePair(
             me.salzinger.intellij.coco.psi.CocoTypes.SEM_ACTION_START,
             me.salzinger.intellij.coco.psi.CocoTypes.SEM_ACTION_END,
-            false
+            false,
         ),
         BracePair(
             me.salzinger.intellij.coco.psi.CocoTypes.ASSIGNMENT,
             me.salzinger.intellij.coco.psi.CocoTypes.TERMINATOR,
-            false
-        )
+            false,
+        ),
     )
 
     override fun getPairs(): Array<BracePair> {

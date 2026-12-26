@@ -54,7 +54,7 @@ class CocoColorSettingsPage : ColorSettingsPage {
             AttributesDescriptor("Brackets", CocoSyntaxHighlighter.BRACKETS),
             AttributesDescriptor("Parentheses", CocoSyntaxHighlighter.PARENTHESES),
             AttributesDescriptor("Operations ( + | - | .. | = )", CocoSyntaxHighlighter.OPERATION_SIGN),
-            AttributesDescriptor("Terminal Symbol", CocoSyntaxHighlighter.TERMINATOR)
+            AttributesDescriptor("Terminal Symbol", CocoSyntaxHighlighter.TERMINATOR),
         )
 
         @Language("Cocol/R")

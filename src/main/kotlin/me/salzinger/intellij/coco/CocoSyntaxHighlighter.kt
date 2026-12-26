@@ -23,28 +23,34 @@ class CocoSyntaxHighlighter : SyntaxHighlighter {
             CocoTypes.BLOCK_COMMENT -> BLOCK_COMMENT_KEYS
             CocoTypes.NUMBER -> NUMBER_KEYS
             CocoTypes.PAR_CLOSE,
-            CocoTypes.PAR_OPEN -> PARENTHESES_KEYS
+            CocoTypes.PAR_OPEN,
+            -> PARENTHESES_KEYS
             CocoTypes.BRACK_CLOSE,
-            CocoTypes.BRACK_OPEN -> BRACKETS_KEYS
+            CocoTypes.BRACK_OPEN,
+            -> BRACKETS_KEYS
             CocoTypes.CURL_CLOSE,
-            CocoTypes.CURL_OPEN -> BRACES_KEYS
+            CocoTypes.CURL_OPEN,
+            -> BRACES_KEYS
             CocoTypes.STRING -> STRING_KEYS
             CocoTypes.CHAR -> CHAR_KEYS
             CocoTypes.SEM_ACTION -> SEM_ACTION_KEYS
             CocoTypes.DIRECTIVE_VALUE,
-            CocoTypes.IDENT -> IDENTIFIER_KEYS
+            CocoTypes.IDENT,
+            -> IDENTIFIER_KEYS
             CocoTypes.TERMINATOR -> TERMINATOR_KEYS
             CocoTypes.PLUS,
             CocoTypes.MINUS,
             CocoTypes.ASSIGNMENT,
             CocoTypes.PIPE,
-            CocoTypes.RANGE -> OPERATION_SIGN_KEYS
+            CocoTypes.RANGE,
+            -> OPERATION_SIGN_KEYS
             CocoTypes.SEM_ACTION_START,
             CocoTypes.SEM_ACTION_END,
             CocoTypes.ATTRIBUTES_START,
             CocoTypes.ATTRIBUTES_END,
             CocoTypes.GREATER_THEN,
-            CocoTypes.SMALLER_THEN -> MARKUP_TAG_KEYS
+            CocoTypes.SMALLER_THEN,
+            -> MARKUP_TAG_KEYS
             CocoTypes.KEYWORD_ANY,
             CocoTypes.DIRECTIVE_NAME,
             CocoTypes.KEYWORD_CASE,
@@ -64,7 +70,8 @@ class CocoSyntaxHighlighter : SyntaxHighlighter {
             CocoTypes.KEYWORD_SYNC,
             CocoTypes.KEYWORD_TO,
             CocoTypes.KEYWORD_TOKENS,
-            CocoTypes.KEYWORD_WEAK -> KEYWORD_KEYS
+            CocoTypes.KEYWORD_WEAK,
+            -> KEYWORD_KEYS
             else -> emptyArray()
         }
     }
@@ -89,7 +96,7 @@ class CocoSyntaxHighlighter : SyntaxHighlighter {
         private val MARKUP_TAG_KEYS = arrayOf(MARKUP_TAG)
         val SEM_ACTION = TextAttributesKey.createTextAttributesKey(
             "SEM_ACTION",
-            DefaultLanguageHighlighterColors.TEMPLATE_LANGUAGE_COLOR
+            DefaultLanguageHighlighterColors.TEMPLATE_LANGUAGE_COLOR,
         )
         private val SEM_ACTION_KEYS = arrayOf(SEM_ACTION)
         val IDENTIFIER =
@@ -99,7 +106,7 @@ class CocoSyntaxHighlighter : SyntaxHighlighter {
         private val TERMINATOR_KEYS = arrayOf(TERMINATOR)
         val OPERATION_SIGN = TextAttributesKey.createTextAttributesKey(
             "OPERATIONS_SIGN",
-            DefaultLanguageHighlighterColors.OPERATION_SIGN
+            DefaultLanguageHighlighterColors.OPERATION_SIGN,
         )
         private val OPERATION_SIGN_KEYS = arrayOf(OPERATION_SIGN)
         val PARENTHESES =

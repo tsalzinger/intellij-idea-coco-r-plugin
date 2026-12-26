@@ -39,7 +39,7 @@ class CocoFoldingBuilder : FoldingBuilderEx() {
             me.salzinger.intellij.coco.psi.CocoProduction::class.java,
             CocoEnd::class.java,
             CocoParserSpecification::class.java,
-            PsiComment::class.java
+            PsiComment::class.java,
         )
             .flatMap { PsiTreeUtil.findChildrenOfType(root, it) }
             .filter { containsNewline(it.text) }

@@ -15,13 +15,15 @@ class CocoStructureViewFactory : PsiStructureViewFactory {
     override fun getStructureViewBuilder(psiFile: PsiFile): StructureViewBuilder? {
         return if (psiFile !is CocoFile) {
             null
-        } else object : TreeBasedStructureViewBuilder() {
-            override fun createStructureViewModel(editor: Editor?): StructureViewModel {
-                return CocoStructureViewModel(psiFile, editor)
-            }
+        } else {
+            object : TreeBasedStructureViewBuilder() {
+                override fun createStructureViewModel(editor: Editor?): StructureViewModel {
+                    return CocoStructureViewModel(psiFile, editor)
+                }
 
-            override fun isRootNodeShown(): Boolean {
-                return false
+                override fun isRootNodeShown(): Boolean {
+                    return false
+                }
             }
         }
     }

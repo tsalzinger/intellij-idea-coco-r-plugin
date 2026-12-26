@@ -28,7 +28,6 @@ class CocoJavaMultiHostInjector : MultiHostInjector {
         registrar: LazyMultiHostRegistrarAdapter,
         context: CocoCocoInjectorHost,
     ) {
-
         val psiFile = context.containingFile
         var prefixBuilder = StringBuilder()
         val targetPackage = CocoJavaUtil.getTargetPackage(psiFile).map { "package $it;\n\n" }.orElse("")
@@ -78,7 +77,7 @@ class CocoJavaMultiHostInjector : MultiHostInjector {
                         .formalOutputAttribute
                         .formalAttributesParameter
                         ?.embeddedVariableDeclaration
-                        ?.text
+                        ?.text,
                 )
                 if (embeddedVariableDeclaration != null) {
                     prefixBuilder.append(embeddedVariableDeclaration.first)
@@ -141,8 +140,8 @@ class CocoJavaMultiHostInjector : MultiHostInjector {
                             ");\n",
                             TextRange.from(
                                 parameters.textOffset + attributeAssignmentLength + additionalOffset,
-                                parameters.textLength - attributeAssignmentLength - additionalOffset
-                            )
+                                parameters.textLength - attributeAssignmentLength - additionalOffset,
+                            ),
                         )
                         prefixBuilder = StringBuilder()
                     }

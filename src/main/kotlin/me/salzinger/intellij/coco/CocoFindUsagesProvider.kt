@@ -24,9 +24,9 @@ class CocoFindUsagesProvider : FindUsagesProvider {
             TokenSet.create(me.salzinger.intellij.coco.psi.CocoTypes.IDENT),
             TokenSet.create(
                 me.salzinger.intellij.coco.psi.CocoTypes.LINE_COMMENT,
-                me.salzinger.intellij.coco.psi.CocoTypes.BLOCK_COMMENT
+                me.salzinger.intellij.coco.psi.CocoTypes.BLOCK_COMMENT,
             ),
-            TokenSet.EMPTY
+            TokenSet.EMPTY,
         )
     }
 

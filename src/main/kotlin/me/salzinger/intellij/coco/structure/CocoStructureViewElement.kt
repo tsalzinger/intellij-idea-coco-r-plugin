@@ -80,7 +80,7 @@ class CocoStructureViewElement(private val element: PsiElement) : StructureViewT
             is CocoPragmas -> CocoItemPresentation("Pragmas (${element.pragmaDeclList.size})")
             else -> {
                 throw IllegalArgumentException(
-                    "Illegal element of type '${element.javaClass.simpleName}' for structure view"
+                    "Illegal element of type '${element.javaClass.simpleName}' for structure view",
                 )
             }
         }
@@ -157,14 +157,14 @@ class CocoStructureViewElement(private val element: PsiElement) : StructureViewT
                         is CocoCharacters -> "Character"
                         is CocoPragmas -> "Pragma"
                         else -> null
-                    }
+                    },
                 )
                 is CocoTokenDecl -> CocoItemPresentation(presentation.presentableText, "Token")
                 is CocoProduction -> CocoItemPresentation(presentation.presentableText, "Production")
                 is CocoCompiler -> CocoItemPresentation(
                     text = presentation.presentableText,
                     type = "Compiler",
-                    icon = presentation.getIcon(false)
+                    icon = presentation.getIcon(false),
                 )
                 is CocoEnd -> CocoItemPresentation(presentation.presentableText, "End")
                 else -> presentation

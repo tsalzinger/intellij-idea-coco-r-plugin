@@ -53,7 +53,7 @@ class CocoAnnotator : Annotator {
                 holder
                     .newAnnotation(
                         HighlightSeverity.INFORMATION,
-                        "Entry point production for grammar"
+                        "Entry point production for grammar",
                     )
                     .range(ident)
                     .textAttributes(DefaultLanguageHighlighterColors.INSTANCE_FIELD)
@@ -85,7 +85,7 @@ class CocoAnnotator : Annotator {
             holder
                 .newAnnotation(
                     HighlightSeverity.WARNING,
-                    warningText
+                    warningText,
                 )
                 .range(ident)
                 .textAttributes(DefaultLanguageHighlighterColors.LINE_COMMENT)
@@ -119,7 +119,7 @@ class CocoAnnotator : Annotator {
                 holder
                     .newAnnotation(
                         HighlightSeverity.ERROR,
-                        "Missing production for '" + ident.text + "'"
+                        "Missing production for '" + ident.text + "'",
                     )
                     .range(ident)
                     .create()
@@ -156,7 +156,7 @@ class CocoAnnotator : Annotator {
                     holder
                         .newAnnotation(
                             HighlightSeverity.ERROR,
-                            "Production '$referenceName' defines formal attributes"
+                            "Production '$referenceName' defines formal attributes",
                         )
                         .range(element)
                         .create()
@@ -164,7 +164,7 @@ class CocoAnnotator : Annotator {
                     holder
                         .newAnnotation(
                             HighlightSeverity.ERROR,
-                            "Production '$referenceName' doesn't define formal attributes"
+                            "Production '$referenceName' doesn't define formal attributes",
                         )
                         .range(element)
                         .create()
@@ -174,7 +174,7 @@ class CocoAnnotator : Annotator {
                     holder
                         .newAnnotation(
                             HighlightSeverity.ERROR,
-                            "Production '$referenceName' doesn't define output attributes"
+                            "Production '$referenceName' doesn't define output attributes",
                         )
                         .range(element)
                         .create()
@@ -183,7 +183,7 @@ class CocoAnnotator : Annotator {
                 holder
                     .newAnnotation(
                         HighlightSeverity.ERROR,
-                        "Unresolved Token or Production '$referenceName'"
+                        "Unresolved Token or Production '$referenceName'",
                     )
                     .range(ident)
                     .create()
@@ -209,7 +209,7 @@ class CocoAnnotator : Annotator {
                     holder
                         .newAnnotation(
                             HighlightSeverity.ERROR,
-                            "Character '$characterReferenceName' used before it is defined"
+                            "Character '$characterReferenceName' used before it is defined",
                         )
                         .range(ident)
                         .create()
@@ -224,7 +224,7 @@ class CocoAnnotator : Annotator {
                 holder
                     .newAnnotation(
                         HighlightSeverity.ERROR,
-                        "Unresolved Character '$characterReferenceName'"
+                        "Unresolved Character '$characterReferenceName'",
                     )
                     .range(ident)
                     .create()
@@ -244,7 +244,7 @@ class CocoAnnotator : Annotator {
         if (compiler != null) {
             holder
                 .newSilentAnnotation(
-                    HighlightSeverity.INFORMATION
+                    HighlightSeverity.INFORMATION,
                 )
                 .range(ident)
                 .textAttributes(DefaultLanguageHighlighterColors.CLASS_REFERENCE)
@@ -253,7 +253,7 @@ class CocoAnnotator : Annotator {
             holder
                 .newAnnotation(
                     HighlightSeverity.ERROR,
-                    "Unresolved COMPILER '$compilerName'"
+                    "Unresolved COMPILER '$compilerName'",
                 )
                 .range(ident)
                 .create()

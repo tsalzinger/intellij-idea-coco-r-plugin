@@ -77,7 +77,7 @@ END ${'$'}NAME.
 class NewAtgFileAction : CreateFileAction(
     Supplier { "Cocol/R ATG File" },
     Supplier { "Create new Cocol/R ATG File" },
-    Supplier { CocoIcons.FILE }
+    Supplier { CocoIcons.FILE },
 ) {
 
     override fun invokeDialog(project: Project, psiDirectory: PsiDirectory): Array<PsiElement> {
@@ -92,7 +92,7 @@ class NewAtgFileAction : CreateFileAction(
                 "New Cocol/R ATG File",
                 templatePresentation.icon,
                 null,
-                validator
+                validator,
             )
             validator.createdElements
         }
@@ -101,7 +101,9 @@ class NewAtgFileAction : CreateFileAction(
     private fun ensureAtgFileEnding(fileName: String?): String? {
         return if (fileName != null && !fileName.lowercase().endsWith(".atg")) {
             "$fileName.ATG"
-        } else fileName
+        } else {
+            fileName
+        }
     }
 
     @Throws(Exception::class)
@@ -119,8 +121,8 @@ class NewAtgFileAction : CreateFileAction(
                 fileName,
                 properties,
                 psiDirectory,
-                null
-            )
+                null,
+            ),
         )
     }
 

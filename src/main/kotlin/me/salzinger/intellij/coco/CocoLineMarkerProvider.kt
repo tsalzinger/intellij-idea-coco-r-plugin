@@ -8,7 +8,7 @@ import com.intellij.psi.PsiElement
 class CocoLineMarkerProvider : RelatedItemLineMarkerProvider() {
     override fun collectNavigationMarkers(
         element: PsiElement,
-        result: MutableCollection<in RelatedItemLineMarkerInfo<*>>
+        result: MutableCollection<in RelatedItemLineMarkerInfo<*>>,
     ) {
         if (element is me.salzinger.intellij.coco.psi.CocoProduction) {
             addMainProductionMarker(element, result)
@@ -17,7 +17,7 @@ class CocoLineMarkerProvider : RelatedItemLineMarkerProvider() {
 
     private fun addMainProductionMarker(
         element: me.salzinger.intellij.coco.psi.CocoProduction,
-        result: MutableCollection<in RelatedItemLineMarkerInfo<*>>
+        result: MutableCollection<in RelatedItemLineMarkerInfo<*>>,
     ) {
         val compiler = findCompilers(element.containingFile).findByName(element.name)
         if (compiler != null) {

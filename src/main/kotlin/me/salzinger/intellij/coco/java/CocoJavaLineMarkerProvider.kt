@@ -9,7 +9,7 @@ import com.intellij.psi.PsiElement
 class CocoJavaLineMarkerProvider : RelatedItemLineMarkerProvider() {
     override fun collectNavigationMarkers(
         element: PsiElement,
-        result: MutableCollection<in RelatedItemLineMarkerInfo<*>>
+        result: MutableCollection<in RelatedItemLineMarkerInfo<*>>,
     ) {
         if (element is me.salzinger.intellij.coco.psi.CocoProduction) {
             addImplementedByMarker(element, result)
@@ -18,7 +18,7 @@ class CocoJavaLineMarkerProvider : RelatedItemLineMarkerProvider() {
 
     private fun addImplementedByMarker(
         element: me.salzinger.intellij.coco.psi.CocoProduction,
-        result: MutableCollection<in RelatedItemLineMarkerInfo<*>>
+        result: MutableCollection<in RelatedItemLineMarkerInfo<*>>,
     ) {
         val findMethod = CocoJavaUtil
             .getParserClass(element.containingFile)
@@ -31,7 +31,7 @@ class CocoJavaLineMarkerProvider : RelatedItemLineMarkerProvider() {
                     .create(AllIcons.Gutter.ImplementedMethod)
                     .setTarget(findMethod)
                     .setTooltipText("Go to generated Parser code")
-                    .createLineMarkerInfo(element.ident)
+                    .createLineMarkerInfo(element.ident),
             )
         }
     }

@@ -43,7 +43,7 @@ class CocoJavaExternalAnnotator : ExternalAnnotator<CocoFile, List<HighlightInfo
                 parserClass = parserClass,
                 annotationResult = annotationResult,
                 document = document,
-                holder = holder
+                holder = holder,
             )
 
         findProductions(file)
@@ -51,7 +51,7 @@ class CocoJavaExternalAnnotator : ExternalAnnotator<CocoFile, List<HighlightInfo
                 parserClass = parserClass,
                 annotationResult = annotationResult,
                 document = document,
-                holder = holder
+                holder = holder,
             )
     }
 
@@ -71,7 +71,7 @@ class CocoJavaExternalAnnotator : ExternalAnnotator<CocoFile, List<HighlightInfo
                     holder
                         .newAnnotation(
                             HighlightSeverity.ERROR,
-                            highlightInfo.description
+                            highlightInfo.description,
                         )
                         .range(offset ?: production.ident.textRange)
                         .create()
@@ -94,7 +94,7 @@ class CocoJavaExternalAnnotator : ExternalAnnotator<CocoFile, List<HighlightInfo
                 holder
                     .newAnnotation(
                         HighlightSeverity.ERROR,
-                        highlightInfo.description
+                        highlightInfo.description,
                     )
                     .range(offset ?: firstChild.textRange)
                     .create()
@@ -110,19 +110,19 @@ class CocoJavaExternalAnnotator : ExternalAnnotator<CocoFile, List<HighlightInfo
         val offset = document.text.indexOf(text)
         if (offset != -1) {
             val highlightInfos = annotationResult.filterInRange(
-                TextRange.from(offset, textLength)
+                TextRange.from(offset, textLength),
             )
             for (highlightInfo in highlightInfos) {
                 holder
                     .newAnnotation(
                         HighlightSeverity.ERROR,
-                        highlightInfo.description
+                        highlightInfo.description,
                     )
                     .range(
                         TextRange.from(
                             textOffset + highlightInfo.startOffset - offset,
-                            highlightInfo.endOffset - highlightInfo.startOffset
-                        )
+                            highlightInfo.endOffset - highlightInfo.startOffset,
+                        ),
                     )
                     .create()
             }
@@ -143,6 +143,8 @@ class CocoJavaExternalAnnotator : ExternalAnnotator<CocoFile, List<HighlightInfo
 
         return if (count == 2) {
             TextRange.from(containingElement.textOffset + searchParts[0].length, text.length)
-        } else null
+        } else {
+            null
+        }
     }
 }
