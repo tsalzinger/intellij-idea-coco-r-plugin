@@ -4,11 +4,16 @@ import com.intellij.extapi.psi.ASTWrapperPsiElement
 import com.intellij.lang.ASTNode
 import com.intellij.psi.LiteralTextEscaper
 import com.intellij.psi.PsiLanguageInjectionHost
+import com.intellij.psi.impl.source.tree.injected.InjectionBackgroundSuppressor
 
 /**
  * Created by Thomas on 27/03/2015.
  */
-abstract class CocoEmbeddedLanguageType(node: ASTNode) : ASTWrapperPsiElement(node), PsiLanguageInjectionHost {
+abstract class CocoEmbeddedLanguageType(node: ASTNode) :
+    ASTWrapperPsiElement(node),
+    PsiLanguageInjectionHost,
+    InjectionBackgroundSuppressor {
+
     override fun updateText(p0: String): PsiLanguageInjectionHost {
         return this
     }
