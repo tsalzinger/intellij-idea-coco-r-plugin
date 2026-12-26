@@ -9,7 +9,6 @@ import com.intellij.psi.PsiReferenceContributor
 import com.intellij.psi.PsiReferenceProvider
 import com.intellij.psi.PsiReferenceRegistrar
 import com.intellij.util.ProcessingContext
-import org.apache.commons.lang.StringUtils
 
 class CocoReferenceContributor : PsiReferenceContributor() {
     private fun getRelativeTextRange(element: PsiElement): TextRange {
@@ -39,7 +38,7 @@ class CocoReferenceContributor : PsiReferenceContributor() {
                     val ident = hasIdent.nameIdentifier
 
                     if (ident != null) {
-                        if (StringUtils.isNotBlank(hasIdent.name)) {
+                        if (!hasIdent.name.isNullOrBlank()) {
                             return arrayOf(psiReferenceProvider.invoke(hasIdent, getRelativeTextRange(ident)))
                         }
                     }

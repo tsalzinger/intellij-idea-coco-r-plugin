@@ -95,14 +95,14 @@ class NewAtgFileAction : CreateFileAction("Cocol/R ATG File", "Create new Cocol/
     }
 
     private fun ensureAtgFileEnding(fileName: String?): String? {
-        return if (fileName != null && !fileName.toLowerCase().endsWith(".atg")) {
+        return if (fileName != null && !fileName.lowercase().endsWith(".atg")) {
             "$fileName.ATG"
         } else fileName
     }
 
     @Throws(Exception::class)
     override fun create(fileName: String, psiDirectory: PsiDirectory): Array<PsiElement> {
-        val compilerName = fileName.removeSuffix(".ATG").removeSuffix(".atg").capitalize()
+        val compilerName = fileName.removeSuffix(".ATG").removeSuffix(".atg").replaceFirstChar { it.titlecase() }
 
         // TODO - replace with registered file template
         val customFileTemplate = CustomFileTemplate("Cocol/R", "ATG")
