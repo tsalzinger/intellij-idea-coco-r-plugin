@@ -1,5 +1,3 @@
-@file:Suppress("TooManyFunctions")
-
 package me.salzinger.intellij.coco
 
 import com.intellij.openapi.project.Project

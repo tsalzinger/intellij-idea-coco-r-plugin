@@ -24,7 +24,6 @@ class CocoJavaMultiHostInjector : MultiHostInjector {
     }
 
     // TODO - refactor to reduce length, complexity and nesting
-    @Suppress("ComplexMethod", "LongMethod", "NestedBlockDepth", "MagicNumber")
     private fun performInjection(
         registrar: LazyMultiHostRegistrarAdapter,
         context: CocoCocoInjectorHost,

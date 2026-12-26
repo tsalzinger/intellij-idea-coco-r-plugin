@@ -17,7 +17,6 @@ class CocoSyntaxHighlighter : SyntaxHighlighter {
         return CocoLexerAdapter()
     }
 
-    @Suppress("ComplexMethod")
     override fun getTokenHighlights(tokenType: IElementType): Array<TextAttributesKey> {
         return when (tokenType) {
             CocoTypes.LINE_COMMENT -> LINE_COMMENT_KEYS

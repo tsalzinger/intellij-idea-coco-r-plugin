@@ -49,7 +49,6 @@ class CocoFoldingBuilder : FoldingBuilderEx() {
             .toTypedArray()
     }
 
-    @Suppress("ComplexMethod")
     override fun getPlaceholderText(node: ASTNode): String? {
         val psiElement = node.psi ?: return null
 

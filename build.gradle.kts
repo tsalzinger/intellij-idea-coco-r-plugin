@@ -1,5 +1,4 @@
 import de.undercouch.gradle.tasks.download.Download
-import io.gitlab.arturbosch.detekt.Detekt
 import org.jetbrains.changelog.closure
 import org.jetbrains.changelog.markdownToHTML
 import org.jetbrains.grammarkit.tasks.GenerateLexer
@@ -17,8 +16,6 @@ plugins {
     id("org.jetbrains.intellij") version "0.6.5"
     // gradle-changelog-plugin - read more: https://github.com/JetBrains/gradle-changelog-plugin
     id("org.jetbrains.changelog") version "1.0.1"
-    // detekt linter - read more: https://detekt.github.io/detekt/kotlindsl.html
-    id("io.gitlab.arturbosch.detekt") version "1.15.0"
     // ktlint linter - read more: https://github.com/JLLeitschuh/ktlint-gradle
     id("org.jlleitschuh.gradle.ktlint") version "9.4.1"
     // gradle-grammar-kit-plugin - read more: https://github.com/JetBrains/gradle-grammar-kit-plugin
@@ -52,7 +49,6 @@ repositories {
 dependencies {
     implementation(fileTree("$buildDir/external-libs"))
     testImplementation("junit:junit:4.12")
-    detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:1.15.0")
 }
 
 java {
@@ -102,19 +98,6 @@ changelog {
     keepUnreleasedSection = false
 }
 
-// Configure detekt plugin.
-// Read more: https://detekt.github.io/detekt/kotlindsl.html
-detekt {
-    config = files("./detekt-config.yml")
-    buildUponDefaultConfig = true
-
-    reports {
-        html.enabled = false
-        xml.enabled = false
-        txt.enabled = false
-    }
-}
-
 val downloadCocoJar = task<Download>("downloadCocoJar") {
     val cocoVersion = "2021-01-21"
     val cocoLib = file("$buildDir/external-libs/Coco-$cocoVersion.jar")
@@ -157,10 +140,6 @@ tasks {
 
             kotlinOptions.jvmTarget = "11"
         }
-    }
-
-    withType<Detekt> {
-        jvmTarget = "1.8"
     }
 
     patchPluginXml {

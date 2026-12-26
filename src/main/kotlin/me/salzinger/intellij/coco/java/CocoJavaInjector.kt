@@ -87,7 +87,6 @@ class CocoJavaInjector : LanguageInjector {
     }
 
     // TODO - figure out what the 102 offset was meant to be
-    @Suppress("MagicNumber")
     private fun appendPragmas(prefixBuilder: StringBuilder, psiLanguageInjectionHost: PsiLanguageInjectionHost) {
         appendTokenDecls(
             prefixBuilder,
