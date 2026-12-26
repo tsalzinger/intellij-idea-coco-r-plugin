@@ -87,9 +87,7 @@ intellij {
 //  https://www.jetbrains.org/intellij/sdk/docs/basics/plugin_structure/plugin_dependencies.html
 //
     setPlugins(
-        "java",
-        // https://plugins.jetbrains.com/plugin/227-psiviewer/versions
-        "PsiViewer:203-SNAPSHOT"
+        "java"
     )
 }
 
