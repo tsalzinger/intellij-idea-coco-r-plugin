@@ -99,8 +99,12 @@ intellijPlatform {
     }
 
     pluginVerification {
-        // The plugin id contains "intellij", but it can't be changed without breaking updates
-        freeArgs = listOf("-mute", "TemplateWordInPluginId")
+        freeArgs = listOf(
+            // The plugin id contains "intellij", but it can't be changed without breaking updates
+            "-mute", "TemplateWordInPluginId",
+            // All dependencies are bundled with the IDE, so don't look for them on the JetBrains Marketplace
+            "-offline",
+        )
         ides {
             current()
         }
