@@ -68,9 +68,7 @@ class CocoFoldingBuilder : FoldingBuilderEx() {
         }
     }
 
-    override fun isCollapsedByDefault(node: ASTNode): Boolean {
-        return containsNewline(node.text)
-    }
+    override fun isCollapsedByDefault(node: ASTNode): Boolean = false
 
     private fun containsNewline(text: String): Boolean {
         val trimmed = text.trim('\n', '\r', '\t', ' ')

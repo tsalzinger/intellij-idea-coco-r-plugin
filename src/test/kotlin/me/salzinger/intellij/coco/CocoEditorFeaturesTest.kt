@@ -6,6 +6,7 @@ import com.intellij.openapi.fileTypes.FileTypeManager
 import com.intellij.openapi.options.Configurable
 import com.intellij.psi.PsiErrorElement
 import com.intellij.psi.util.PsiTreeUtil
+import com.intellij.testFramework.EditorTestUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import me.salzinger.intellij.coco.psi.CocoFile
 import me.salzinger.intellij.coco.psi.CocoSetDecl
@@ -54,6 +55,15 @@ class CocoEditorFeaturesTest : BasePlatformTestCase() {
             "Unresolved Token or Production 'Missing'",
             "Production 'Item' is never used",
         )
+    }
+
+    fun testNothingIsFoldedInitially() {
+        myFixture.configureByText("Demo.ATG", grammar)
+        EditorTestUtil.buildInitialFoldingsInBackground(myFixture.editor)
+
+        val regions = myFixture.editor.foldingModel.allFoldRegions.toList()
+        assertContainsElements(regions.map { it.placeholderText }, "PRODUCTIONS (2) ...")
+        assertEmpty(regions.filter { !it.isExpanded }.map { it.placeholderText })
     }
 
     fun testGoToDeclaration() {
