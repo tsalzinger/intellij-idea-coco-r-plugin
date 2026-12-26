@@ -50,6 +50,8 @@
         <projectService
                 serviceImplementation="me.salzinger.intellij.coco.settings.CocoConfiguration"/>
         <colorSettingsPage implementation="me.salzinger.intellij.coco.CocoColorSettingsPage"/>
+        <additionalTextAttributes scheme="Default" file="colorSchemes/CocoDefault.xml"/>
+        <additionalTextAttributes scheme="Darcula" file="colorSchemes/CocoDarcula.xml"/>
     </extensions>
     <actions>
         <action id="me.salzinger.intellij.coco.action.NewAtgFileAction"

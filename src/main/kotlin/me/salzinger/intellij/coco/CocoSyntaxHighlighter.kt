@@ -46,6 +46,7 @@ class CocoSyntaxHighlighter : SyntaxHighlighter {
             -> OPERATION_SIGN_KEYS
             CocoTypes.SEM_ACTION_START,
             CocoTypes.SEM_ACTION_END,
+            -> SEM_ACTION_DELIMITER_KEYS
             CocoTypes.ATTRIBUTES_START,
             CocoTypes.ATTRIBUTES_END,
             CocoTypes.GREATER_THEN,
@@ -99,6 +100,10 @@ class CocoSyntaxHighlighter : SyntaxHighlighter {
             DefaultLanguageHighlighterColors.TEMPLATE_LANGUAGE_COLOR,
         )
         private val SEM_ACTION_KEYS = arrayOf(SEM_ACTION)
+
+        /** The default colors are defined in the files in resources/colorSchemes. */
+        val SEM_ACTION_DELIMITER = TextAttributesKey.createTextAttributesKey("COCO_SEM_ACTION_DELIMITER")
+        private val SEM_ACTION_DELIMITER_KEYS = arrayOf(SEM_ACTION_DELIMITER)
         val IDENTIFIER =
             TextAttributesKey.createTextAttributesKey("IDENTIFIER", DefaultLanguageHighlighterColors.IDENTIFIER)
         private val IDENTIFIER_KEYS = arrayOf(IDENTIFIER)

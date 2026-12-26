@@ -48,6 +48,7 @@ class CocoColorSettingsPage : ColorSettingsPage {
             AttributesDescriptor("Keyword", CocoSyntaxHighlighter.KEYWORD),
             AttributesDescriptor("Identifier", CocoSyntaxHighlighter.IDENTIFIER),
             AttributesDescriptor("Markup Tags", CocoSyntaxHighlighter.MARKUP_TAG),
+            AttributesDescriptor("Semantic Action Delimiters ( (. | .) )", CocoSyntaxHighlighter.SEM_ACTION_DELIMITER),
             AttributesDescriptor("Char", CocoSyntaxHighlighter.CHAR),
             AttributesDescriptor("String", CocoSyntaxHighlighter.STRING),
             AttributesDescriptor("Braces", CocoSyntaxHighlighter.BRACES),

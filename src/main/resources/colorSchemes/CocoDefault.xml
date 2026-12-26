@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list>
+    <option name="COCO_SEM_ACTION_DELIMITER">
+        <value>
+            <option name="FOREGROUND" value="CC0000"/>
+        </value>
+    </option>
+</list>

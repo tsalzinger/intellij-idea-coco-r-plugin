@@ -2,14 +2,17 @@ package me.salzinger.intellij.coco
 
 import com.intellij.lang.annotation.HighlightSeverity
 import com.intellij.lang.injection.InjectedLanguageManager
+import com.intellij.openapi.editor.colors.EditorColorsManager
 import com.intellij.openapi.fileTypes.FileTypeManager
 import com.intellij.openapi.options.Configurable
 import com.intellij.psi.PsiErrorElement
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.testFramework.EditorTestUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.intellij.ui.ColorUtil
 import me.salzinger.intellij.coco.psi.CocoFile
 import me.salzinger.intellij.coco.psi.CocoSetDecl
+import me.salzinger.intellij.coco.psi.CocoTypes
 import me.salzinger.intellij.coco.settings.CocoConfiguration
 import me.salzinger.intellij.coco.settings.CocoInjectionMode
 import me.salzinger.intellij.coco.settings.CocoSettingsConfigurable
@@ -64,6 +67,18 @@ class CocoEditorFeaturesTest : BasePlatformTestCase() {
         val regions = myFixture.editor.foldingModel.allFoldRegions.toList()
         assertContainsElements(regions.map { it.placeholderText }, "PRODUCTIONS (2) ...")
         assertEmpty(regions.filter { !it.isExpanded }.map { it.placeholderText })
+    }
+
+    fun testSemanticActionDelimitersAreRed() {
+        val schemes = EditorColorsManager.getInstance().allSchemes
+        assertTrue(schemes.any { ColorUtil.isDark(it.defaultBackground) })
+        for (token in listOf(CocoTypes.SEM_ACTION_START, CocoTypes.SEM_ACTION_END)) {
+            val key = CocoSyntaxHighlighter().getTokenHighlights(token).single()
+            for (scheme in schemes) {
+                val expected = if (ColorUtil.isDark(scheme.defaultBackground)) "f75464" else "cc0000"
+                assertEquals(scheme.name, expected, scheme.getAttributes(key).foregroundColor?.let(ColorUtil::toHex))
+            }
+        }
     }
 
     fun testGoToDeclaration() {
