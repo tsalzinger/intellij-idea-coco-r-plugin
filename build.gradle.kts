@@ -10,6 +10,8 @@ plugins {
     id("org.jetbrains.intellij.platform.grammarkit") version "2.20.1"
     // https://github.com/JetBrains/gradle-changelog-plugin
     id("org.jetbrains.changelog") version "2.5.0"
+    // https://github.com/JLLeitschuh/ktlint-gradle
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
 }
 
 group = providers.gradleProperty("pluginGroup").get()
@@ -101,7 +103,8 @@ intellijPlatform {
     pluginVerification {
         freeArgs = listOf(
             // The plugin id contains "intellij", but it can't be changed without breaking updates
-            "-mute", "TemplateWordInPluginId",
+            "-mute",
+            "TemplateWordInPluginId",
             // All dependencies are bundled with the IDE, so don't look for them on the JetBrains Marketplace
             "-offline",
         )
