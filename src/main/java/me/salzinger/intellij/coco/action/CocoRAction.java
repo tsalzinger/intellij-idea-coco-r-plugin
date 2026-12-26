@@ -224,7 +224,7 @@ public class CocoRAction extends AnAction {
     private void showProblems(final CocoCompilerContext context) {
         final Project project = context.getProject();
         if (project != null && !project.isDisposed()) {
-            final ProblemsView view = ProblemsView.SERVICE.getInstance(project);
+            final ProblemsView view = ProblemsView.getInstance(project);
             final UUID executionId = context.getExecutionId();
 
             view.clearOldMessages(null, executionId);

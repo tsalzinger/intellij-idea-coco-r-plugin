@@ -5,7 +5,6 @@ import com.intellij.codeInsight.daemon.impl.DaemonCodeAnalyzerImpl
 import com.intellij.codeInsight.daemon.impl.DaemonProgressIndicator
 import com.intellij.codeInsight.daemon.impl.HighlightInfo
 import com.intellij.lang.annotation.HighlightSeverity
-import com.intellij.openapi.components.ServiceManager
 import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.progress.ProcessCanceledException
 import com.intellij.openapi.progress.ProgressIndicator
@@ -57,7 +56,7 @@ object CocoJavaUtil {
     }
 
     fun getParserClass(file: PsiFile): PsiClass? {
-        val javaPsiFacade = ServiceManager.getService(file.project, JavaPsiFacade::class.java)
+        val javaPsiFacade = JavaPsiFacade.getInstance(file.project)
 
         val parserClassName = "${getTargetPackage(file).map { if (it.isEmpty()) it else "$it." }.orElse("")}Parser"
         return javaPsiFacade.findClass(parserClassName, GlobalSearchScope.allScope(javaPsiFacade.project))

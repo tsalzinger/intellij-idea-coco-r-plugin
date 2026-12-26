@@ -1,6 +1,5 @@
 package me.salzinger.intellij.coco.action
 
-import com.intellij.ide.IdeBundle
 import com.intellij.ide.actions.CreateFileAction
 import com.intellij.ide.fileTemplates.FileTemplateUtil
 import com.intellij.ide.fileTemplates.impl.CustomFileTemplate
@@ -10,6 +9,7 @@ import com.intellij.openapi.ui.Messages
 import com.intellij.psi.PsiDirectory
 import com.intellij.psi.PsiElement
 import me.salzinger.intellij.coco.CocoIcons
+import java.util.function.Supplier
 
 private val NEW_ATG_FILE_TEMPLATE =
     """
@@ -74,7 +74,11 @@ ${'$'}NAME=
 END ${'$'}NAME.
     """.trimIndent()
 
-class NewAtgFileAction : CreateFileAction("Cocol/R ATG File", "Create new Cocol/R ATG File", CocoIcons.FILE) {
+class NewAtgFileAction : CreateFileAction(
+    Supplier { "Cocol/R ATG File" },
+    Supplier { "Create new Cocol/R ATG File" },
+    Supplier { CocoIcons.FILE }
+) {
 
     override fun invokeDialog(project: Project, psiDirectory: PsiDirectory): Array<PsiElement> {
         val validator = AtgEnsuringValidator(project, psiDirectory)
@@ -84,8 +88,8 @@ class NewAtgFileAction : CreateFileAction("Cocol/R ATG File", "Create new Cocol/
         } else {
             Messages.showInputDialog(
                 project,
-                IdeBundle.message("prompt.enter.new.file.name"),
-                IdeBundle.message("title.new.file"),
+                "Enter a new file name:",
+                "New Cocol/R ATG File",
                 templatePresentation.icon,
                 null,
                 validator

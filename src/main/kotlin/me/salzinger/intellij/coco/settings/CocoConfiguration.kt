@@ -1,9 +1,9 @@
 package me.salzinger.intellij.coco.settings
 
 import com.intellij.openapi.components.PersistentStateComponent
-import com.intellij.openapi.components.ServiceManager
 import com.intellij.openapi.components.State
 import com.intellij.openapi.components.Storage
+import com.intellij.openapi.components.service
 import com.intellij.openapi.project.Project
 import com.intellij.util.xmlb.XmlSerializerUtil
 
@@ -23,11 +23,11 @@ class CocoConfiguration(private val project: Project) : PersistentStateComponent
 
     companion object {
         fun getSettings(project: Project): CocoConfiguration.State {
-            return ServiceManager.getService(project, CocoConfiguration::class.java).state
+            return project.service<CocoConfiguration>().state
         }
 
         fun saveSettings(project: Project, state: CocoConfiguration.State) {
-            ServiceManager.getService(project, CocoConfiguration::class.java).loadState(state)
+            project.service<CocoConfiguration>().loadState(state)
         }
     }
 }
