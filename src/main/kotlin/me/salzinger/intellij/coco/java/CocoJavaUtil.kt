@@ -4,6 +4,7 @@ import com.intellij.codeInsight.daemon.DaemonCodeAnalyzer
 import com.intellij.codeInsight.daemon.impl.HighlightInfo
 import com.intellij.codeInsight.daemon.impl.MainPassesRunner
 import com.intellij.lang.annotation.HighlightSeverity
+import com.intellij.openapi.project.DumbService
 import com.intellij.openapi.util.Key
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.profile.codeInspection.InspectionProjectProfileManager
@@ -54,9 +55,15 @@ object CocoJavaUtil {
         return file.getUserData(JAVA_ERRORS).orEmpty()
     }
 
-    /** Finds the errors in the generated parser and remembers them for [getJavaErrors]. */
+    /**
+     * Finds the errors in the generated parser and remembers them for [getJavaErrors].
+     *
+     * This has to be called in a background task without a read lock.
+     */
     fun analyzeJavaErrors(cocoFile: CocoFile, parserFile: VirtualFile): List<HighlightInfo> {
         val project = cocoFile.project
+        DumbService.getInstance(project).waitForSmartMode()
+
         val inspectionProfile = InspectionProjectProfileManager.getInstance(project).currentProfile
         val errors = MainPassesRunner(project, "Analyzing generated parser code", inspectionProfile)
             .runMainPasses(listOf(parserFile), HighlightSeverity.ERROR)
