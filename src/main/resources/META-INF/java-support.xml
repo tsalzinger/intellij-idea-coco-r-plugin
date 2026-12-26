@@ -1,5 +1,7 @@
 <idea-plugin>
     <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Coco/R Compiler" displayType="BALLOON"/>
+
         <codeInsight.lineMarkerProvider language="Cocol/R"
                                         implementationClass="me.salzinger.intellij.coco.java.CocoJavaLineMarkerProvider"/>
 

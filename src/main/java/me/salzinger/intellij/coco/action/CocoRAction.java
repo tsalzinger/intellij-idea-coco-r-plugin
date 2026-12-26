@@ -5,9 +5,8 @@ import Coco.*;
 import com.intellij.codeInsight.daemon.impl.HighlightInfo;
 import com.intellij.compiler.CompilerMessageImpl;
 import com.intellij.compiler.ProblemsView;
-import com.intellij.notification.Notification;
-import com.intellij.notification.NotificationGroup;
-import com.intellij.notification.Notifications;
+import com.intellij.notification.NotificationGroupManager;
+import com.intellij.notification.NotificationType;
 import com.intellij.openapi.actionSystem.ActionUpdateThread;
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
@@ -25,7 +24,6 @@ import com.intellij.openapi.roots.ContentEntry;
 import com.intellij.openapi.roots.JavaProjectRootsUtil;
 import com.intellij.openapi.roots.ModuleRootManager;
 import com.intellij.openapi.roots.SourceFolder;
-import com.intellij.openapi.ui.MessageType;
 import com.intellij.openapi.vfs.VfsUtil;
 import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.openapi.wm.ToolWindow;
@@ -48,7 +46,8 @@ import java.util.*;
  * Created by Thomas on 29/12/2014.
  */
 public class CocoRAction extends AnAction {
-    public static final NotificationGroup COCO_NOTIFICATION_GROUP = NotificationGroup.balloonGroup("Coco/R Compiler");
+    /** Registered in java-support.xml */
+    private static final String NOTIFICATION_GROUP_ID = "Coco/R Compiler";
 
     @NotNull
     private static List<CocoFile> getFiles(@NotNull AnActionEvent e) {
@@ -137,7 +136,7 @@ public class CocoRAction extends AnAction {
         return Collections.emptyList();
     }
 
-    private Optional<VirtualFile> findFrameDirectory(final VirtualFile virtualFile) {
+    private Optional<VirtualFile> findFrameDirectory(final Project project, final VirtualFile virtualFile) {
         VirtualFile frameDir = virtualFile;
         VirtualFile parserFrame = null;
         VirtualFile scannerFrame = null;
@@ -151,13 +150,13 @@ public class CocoRAction extends AnAction {
 
         if (parserFrame == null) {
             if (scannerFrame == null) {
-                notify("Parser.frame and Scanner.frame file not found!", MessageType.ERROR);
+                notifyError(project, "Parser.frame and Scanner.frame file not found!");
             } else {
-                notify("Parser.frame file not found!", MessageType.ERROR);
+                notifyError(project, "Parser.frame file not found!");
             }
             return Optional.empty();
         } else if (scannerFrame == null) {
-            notify("Scanner.frame file not found!", MessageType.ERROR);
+            notifyError(project, "Scanner.frame file not found!");
             return Optional.empty();
         }
 
@@ -186,7 +185,7 @@ public class CocoRAction extends AnAction {
         }
 
         final VirtualFile parent = file.getVirtualFile().getParent();
-        final Optional<VirtualFile> frameDirectory_ = findFrameDirectory(file.getVirtualFile());
+        final Optional<VirtualFile> frameDirectory_ = findFrameDirectory(file.getProject(), file.getVirtualFile());
 
         if (!frameDirectory_.isPresent()) {
             return Optional.empty();
@@ -272,15 +271,10 @@ public class CocoRAction extends AnAction {
         e.getPresentation().setEnabledAndVisible(!files.isEmpty());
     }
 
-    private void notify(@NotNull final String message, @NotNull final MessageType messageType) {
-        notify(message, messageType, false);
-    }
-
-    private void notify(@NotNull final String message, @NotNull final MessageType messageType, final boolean preventBalloon) {
-        final Notification notification = COCO_NOTIFICATION_GROUP.createNotification(message, messageType);
-        Notifications.Bus.notify(notification);
-        if (preventBalloon) {
-            notification.hideBalloon();
-        }
+    private void notifyError(@NotNull final Project project, @NotNull final String message) {
+        NotificationGroupManager.getInstance()
+                .getNotificationGroup(NOTIFICATION_GROUP_ID)
+                .createNotification(message, NotificationType.ERROR)
+                .notify(project);
     }
 }
