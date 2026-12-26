@@ -2,6 +2,7 @@ package me.salzinger.intellij.coco
 
 import com.intellij.lang.annotation.HighlightSeverity
 import com.intellij.lang.injection.InjectedLanguageManager
+import com.intellij.openapi.fileTypes.FileTypeManager
 import com.intellij.openapi.options.Configurable
 import com.intellij.psi.PsiErrorElement
 import com.intellij.psi.util.PsiTreeUtil
@@ -11,6 +12,9 @@ import me.salzinger.intellij.coco.psi.CocoSetDecl
 import me.salzinger.intellij.coco.settings.CocoConfiguration
 import me.salzinger.intellij.coco.settings.CocoInjectionMode
 import me.salzinger.intellij.coco.settings.CocoSettingsConfigurable
+import me.salzinger.intellij.coco.symbolcontributor.CocoChooseByNameCharacterContributor
+import me.salzinger.intellij.coco.symbolcontributor.CocoChooseByNameProductionContributor
+import me.salzinger.intellij.coco.symbolcontributor.CocoChooseByNameTokenContributor
 
 class CocoEditorFeaturesTest : BasePlatformTestCase() {
 
@@ -75,6 +79,22 @@ class CocoEditorFeaturesTest : BasePlatformTestCase() {
         myFixture.testStructureView { view ->
             val children = view.treeModel.root.children.map { it.presentation.presentableText }
             assertContainsElements(children, "Demo", "Scanner Specification", "Productions (2)")
+        }
+    }
+
+    fun testRegisteredFileType() {
+        assertSame(CocoFileType.INSTANCE, FileTypeManager.getInstance().getFileTypeByFileName("Demo.ATG"))
+    }
+
+    fun testGoToSymbol() {
+        myFixture.configureByText("Demo.ATG", grammar)
+        for ((contributor, name) in listOf(
+            CocoChooseByNameCharacterContributor() to "digit",
+            CocoChooseByNameTokenContributor() to "number",
+            CocoChooseByNameProductionContributor() to "Item",
+        )) {
+            assertContainsElements(contributor.getNames(project, false).toList(), name)
+            assertSize(1, contributor.getItemsByName(name, name, project, false))
         }
     }
 
