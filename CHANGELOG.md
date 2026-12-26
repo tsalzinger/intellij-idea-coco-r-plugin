@@ -1,5 +1,22 @@
 # Coco/R Plugin for IntelliJ IDEA Changelog
 
+## [Unreleased]
+### Compatibility
+- Require IntelliJ IDEA 2026.3 or later
+
+### Changed
+- Run Coco/R in the background, without blocking the IDE
+- Show the explanation of the Java injection mode when opening the settings page
+- Update to the current version of Coco/R
+
+### Fixed
+- Don't generate a scanner and parser for grammars with errors
+- Don't keep closed projects in memory after running Coco/R
+
+### Development
+- Migrate to the IntelliJ Platform Gradle Plugin 2.x, Gradle 9, and Kotlin 2.4
+- Test editor features and running Coco/R within an IDE environment
+
 ## [1.5.0]
 ### Compatibility
 - Ensure compatibility with 2020.3

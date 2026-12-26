@@ -6,7 +6,7 @@
 [![Downloads](http://phpstorm.espend.de/badge/10406/downloads)][plugin-website]
 
 <!-- Plugin description -->
-This plugin adds support for [Coco/R](http://ssw.jku.at/coco) to the IntelliJ IDEA Platform. The initial version was
+This plugin adds support for [Coco/R](https://ssw.jku.at/Research/Projects/Coco/) to the IntelliJ IDEA Platform. The initial version was
 developed as part of a bachelor theses and the first public release was on 2018-01-25. Maintenance will be performed on
 a best effort basis.
 <!-- Plugin description end -->
@@ -15,6 +15,8 @@ a best effort basis.
 
 The plugin can be installed directly from the official Jetbrains Plugin Repository or via the zip file provided on
 the [Releases](https://github.com/tsalzinger/intellij-idea-coco-r-plugin/releases) page.
+
+The current sources require IntelliJ IDEA 2026.3 or later.
 
 ## Plugin features
 
@@ -37,10 +39,21 @@ the [Releases](https://github.com/tsalzinger/intellij-idea-coco-r-plugin/release
 * Configurable Java language injection
 * Generate Scanner and Parser via menu action
 * Automatic detection of appropriate output folder for generated Java classes
-* Automatic detection of package in case no $package directive is pre
+* Automatic detection of package in case no $package directive is present
 * Automatic detection of appropriate output root for generated Java classes
 * Warnings and Errors during Coco/R execution are shown within the Problems Tool Window
 * Errors from generated Parser are mapped back to the grammar file
+
+## Development
+
+Building the plugin requires Java 25.
+
+* `./gradlew runIde` starts an IDE with the plugin
+* `./gradlew check` runs the tests and checks the formatting, which `./gradlew ktlintFormat` can fix
+* `./gradlew buildPlugin` creates the plugin in `build/distributions`, to be installed with *Install Plugin from Disk...*
+* `./gradlew verifyPlugin` checks the compatibility with the IDE
+
+The first build downloads IntelliJ IDEA. To use an installed one, add `-PplatformLocalPath=/path/to/idea`.
 
 ## Documentation
 
